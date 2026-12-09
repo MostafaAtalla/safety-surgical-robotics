@@ -269,3 +269,25 @@ document.querySelectorAll('#wsFilter .pill').forEach(b => b.addEventListener('cl
   rail.scrollTo({left:0}); setTimeout(upd, 350);
 }));
 })();
+
+/* ---------- light / dark switch (remembers the choice; otherwise follows the device) ---------- */
+(() => {
+  const root = document.documentElement, bar = document.querySelector('.top-in');
+  if (!bar) return;
+  const SUN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'theme-btn'; b.id = 'themeBtn';
+  const paint = () => { const d = isDark(); b.innerHTML = d ? SUN : MOON; b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); b.title = b.getAttribute('aria-label'); };
+  b.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('wg-theme', next); } catch (e) {}
+    paint(); document.dispatchEvent(new CustomEvent('themechange'));
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  const a11y = document.getElementById('a11y-btn');
+  bar.insertBefore(b, a11y || null);
+  paint();
+})();

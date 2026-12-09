@@ -75,7 +75,7 @@ h3{font-family:var(--f-sign);font-weight:600;font-size:1.12rem;line-height:1.3}
 .nav-cta:hover{background:var(--navy);color:#fff!important}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line-2);color:var(--ink);border-radius:8px;padding:.4rem .8rem;font:500 .93rem var(--f-sign)}
 .a11y-btn{color:var(--ink)!important;border-color:var(--line-2)!important}
-@media (max-width:1080px){
+@media (max-width:1300px){
   .menu-btn{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);flex-direction:column;align-items:flex-start;padding:1rem max(24px,env(safe-area-inset-left,0px)) 1.4rem;gap:1rem;border-bottom:1px solid var(--line)}
   .nav.open{display:flex}
@@ -352,7 +352,6 @@ h3{font-family:var(--f-sign);font-weight:600;font-size:1.12rem;line-height:1.3}
   html.a11y-size-1 .nav,html.a11y-size-2 .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);flex-direction:column;align-items:flex-start;padding:1rem max(24px,env(safe-area-inset-left,0px)) 1.4rem;gap:1rem;border-bottom:1px solid var(--line)}
   html.a11y-size-1 .nav.open,html.a11y-size-2 .nav.open{display:flex}
 }
-html.a11y-size-1 .brand-txt b,html.a11y-size-2 .brand-txt b{white-space:nowrap}
 html.a11y-contrast{--wall:var(--paper)}
 
 
@@ -388,6 +387,11 @@ h2{font-weight:400;font-size:clamp(2.3rem,4.6vw,3.5rem);line-height:1.05;letter-
 .logowall{background:var(--wall)}
 .foot{background:#08192B;color:rgba(238,243,248,.72);border-top:0}
 .foot .a11y-foot-link{color:rgba(238,243,248,.85)}
+
+
+/* light / dark switch in the header */
+.theme-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.theme-btn:hover{border-color:var(--ink)}
 
 /* =========================================================
    ACCESSIBILITY OPTIONS (assets/js/a11y.js), shared with mostafaatalla.github.io
@@ -474,5 +478,11 @@ html.a11y-links main a:not(.btn):not(.nav-cta):not(.shot):not(.tc),html.a11y-lin
   html.a11y-size-1 .nav,html.a11y-size-2 .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;align-items:flex-start;padding:1rem max(20px,env(safe-area-inset-left,0px)) 1.4rem;gap:1rem;border-bottom:1px solid rgba(255,255,255,.1)}
   html.a11y-size-1 .nav.open,html.a11y-size-2 .nav.open{display:flex}
 }
-html.a11y-size-1 .brand-txt b,html.a11y-size-2 .brand-txt b{white-space:nowrap}
 
+
+@media (max-width:520px){.brand-txt{padding-left:.6rem}.brand-txt b{font-size:.95rem}.theme-btn,.a11y-btn{width:36px!important;height:36px!important}.menu-btn{padding:.35rem .6rem}.top-in{gap:.5rem}}
+.top .wrap{max-width:1320px}
+.brand{flex:none}
+.brand-txt b{white-space:nowrap}
+.nav{gap:1.2rem}
+@media (max-width:520px){.brand{flex:0 1 auto}.brand-txt b{white-space:normal}}
