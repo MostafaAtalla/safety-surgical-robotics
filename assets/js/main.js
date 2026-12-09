@@ -19,38 +19,6 @@ if (!reduce) setInterval(() => {
   setTimeout(() => { qi = (qi + 1) % QS.length; qEl.textContent = QS[qi]; qEl.classList.remove('out'); }, 350);
 }, 2600);
 
-/* ---------- hero field: seven-colour constellation ---------- */
-const cv = $('#field'), cx = cv.getContext('2d');
-let pts = [], W = 0, H = 0;
-function sizeField() {
-  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-  W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr,0,0,dpr,0,0);
-  const n = Math.round(Math.min(90, W * H / 14000)), cols = DHEX();
-  pts = Array.from({length: n}, (_, i) => ({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.25, vy: (Math.random()-.5)*.25, c: cols[i % 7], r: 1.2 + Math.random()*2 }));
-}
-function drawField() {
-  cx.clearRect(0,0,W,H);
-  for (let i = 0; i < pts.length; i++) {
-    const a = pts[i];
-    for (let j = i+1; j < pts.length; j++) {
-      const b = pts[j], dx = a.x-b.x, dy = a.y-b.y, d = Math.hypot(dx,dy);
-      if (d < 120) { cx.strokeStyle = `rgba(255,255,255,${(1-d/120)*.12})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); }
-    }
-  }
-  pts.forEach(p => { cx.fillStyle = p.c; cx.globalAlpha = .75; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); });
-  cx.globalAlpha = 1;
-  // fade toward the text side
-  const g = cx.createLinearGradient(0,0,W,0); g.addColorStop(0,'rgba(11,21,48,.92)'); g.addColorStop(.55,'rgba(11,21,48,.55)'); g.addColorStop(1,'rgba(11,21,48,0)');
-  cx.fillStyle = g; cx.fillRect(0,0,W,H);
-}
-function tick() {
-  pts.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x<0||p.x>W) p.vx*=-1; if (p.y<0||p.y>H) p.vy*=-1; });
-  drawField(); if (!reduce && !document.hidden && !document.documentElement.classList.contains('a11y-calm')) requestAnimationFrame(tick);
-}
-sizeField(); drawField(); if (!reduce) requestAnimationFrame(tick);
-addEventListener('resize', () => { sizeField(); drawField(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduce) requestAnimationFrame(tick); });
-
 /* ---------- evidence map ---------- */
 const DIMS = [
   ['Physical interaction','Forces, pressures and energy exchanged with tissue at the contact.','peak and sustained contact pressure, contact area, impact energy'],
@@ -108,8 +76,8 @@ function radar() {
   s += `<polygon points="${poly}" fill="rgba(255,176,32,.22)" stroke="#FFB020" stroke-width="2" stroke-linejoin="round" style="transition:all .3s"/>`;
   levels.forEach((l,i) => { const [x,y] = P(i, Math.max(l,0.15)*R/5); s += `<circle cx="${x}" cy="${y}" r="${l?6:4}" fill="${l?cols[i]:'#0B1530'}" stroke="${cols[i]}" stroke-width="2"/>`; });
   DIMS.forEach((d,i) => { const [x,y] = P(i, R+26); const a = Math.cos(ang(i));
-    s += `<text x="${x}" y="${y+4}" text-anchor="${a>.3?'start':a<-.3?'end':'middle'}" font-family="IBM Plex Mono, monospace" font-size="11" fill="${cols[i]}">D${i+1}</text>`; });
-  s += `<text x="${C}" y="${C - R*3/5 - 6}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="rgba(255,255,255,.5)">bench threshold</text>`;
+    s += `<text x="${x}" y="${y+4}" text-anchor="${a>.3?'start':a<-.3?'end':'middle'}" font-family="Public Sans, system-ui, sans-serif" font-weight="600" font-size="12" fill="${cols[i]}">D${i+1}</text>`; });
+  s += `<text x="${C}" y="${C - R*3/5 - 6}" text-anchor="middle" font-family="Public Sans, system-ui, sans-serif" font-size="10" fill="rgba(255,255,255,.5)">bench threshold</text>`;
   svg.innerHTML = s;
 }
 const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -148,7 +116,7 @@ function render() {
   $('#gaps').innerHTML = g.slice(0,5).map(([i,s]) => `<li style="--c:${DCOL[i]}">${s}</li>`).join('') || '<li>Every dimension has experimental evidence. State the thresholds used.</li>';
 }
 render(); showDim(0);
-document.addEventListener('themechange', () => { render(); sizeField(); drawField(); });
+document.addEventListener('themechange', () => { render(); });
 
 /* ---------- copy helpers ---------- */
 function copy(text, btn) {
@@ -233,14 +201,7 @@ $('#team').innerHTML = TEAM.map(p => {
 /* ---------- workshops album ---------- */
 (() => {
 const CO = ['M. A. Atalla','D. Wu','J. Legrand','L. Paternò','T. Horeman','A. Menciassi'];
-const ART = {
-  a:'radial-gradient(circle at 78% 22%,#FFB020 0 18%,transparent 18.5%),repeating-radial-gradient(circle at 78% 22%,transparent 0 22px,rgba(255,255,255,.14) 22px 24px),linear-gradient(135deg,#0B1530,#2440D6)',
-  b:'repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 2px,transparent 2px 18px),linear-gradient(160deg,#0F7A55,#16AFC2)',
-  c:'radial-gradient(circle at 20% 80%,#E8508F 0 30%,transparent 30.5%),radial-gradient(circle at 85% 15%,#9A68FF 0 22%,transparent 22.5%),linear-gradient(135deg,#2A1650,#4C6BFF)',
-  d:'conic-gradient(from 210deg at 70% 35%,#FF6B4A,#FFB020,#FF6B4A 50%,#B8321A 50%,#B8321A)',
-  e:'repeating-radial-gradient(ellipse at 50% 120%,rgba(255,255,255,.16) 0 3px,transparent 3px 26px),linear-gradient(180deg,#9A68FF,#E8508F)',
-  f:'linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(135deg,#16AFC2,#2FBF71)'
-};
+const ART = { a:'#1B2836', b:'#0B4F8A', c:'#0B4F8A', d:'#2E6B57', e:'#0B4F8A', f:'#0B4F8A' }; // flat covers by venue: ICRA graphite, Hamlyn prussian, RoboSoft green
 const WS = [
   {feature:1,badge:'Origin of this WG',venue:'ICRA',year:2026,city:'Vienna · 5 June',art:'a',
    title:'Soft ≠ Safe? Rethinking Softness in Medical Robotics',
