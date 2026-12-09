@@ -4,7 +4,7 @@
    COLOUR  white and graphite; prussian blue carries structure; carmine only for what the group does not do; safety yellow only under the question.
    TYPE    Literata for headings (a reading serif), Public Sans for text and labels. */
 :root{
-  --paper:#F4F6F8; --wall:#E4EAF0; --card:#FFFFFF; --ink:#121820; --muted:#424C58; --line:#DCE2E8; --line-2:#B4BFCA;
+  --paper:#EEF1F4; --wall:#E1E7ED; --card:#FFFFFF; --ink:#121820; --muted:#424C58; --line:#DCE2E8; --line-2:#B4BFCA;
   --navy:#0B3B66; --navy-2:#0F4C80; --tint:#EEF4FA;
   --safe:#2E7D5B; --mandatory:#0B4F8A; --amber:#F2B01E; --stop:#B3261E;
   --cobalt:#0B4F8A;
@@ -392,6 +392,21 @@ h2{font-weight:400;font-size:clamp(2.3rem,4.6vw,3.5rem);line-height:1.05;letter-
 /* light / dark switch in the header */
 .theme-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .theme-btn:hover{border-color:var(--ink)}
+
+
+/* header: the deep ground, so it reads as one piece with the hero below it */
+.top{background:#0A2036;color:#fff;border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand-txt{border-left-color:rgba(255,255,255,.22)}
+.brand-txt small{color:rgba(255,255,255,.7)}
+.nav a{color:rgba(255,255,255,.78)}
+.nav a:hover{color:#fff}
+.nav-cta{color:#fff!important;border-color:rgba(255,255,255,.7)!important}
+.nav-cta:hover{background:#fff!important;color:#0A2036!important}
+.menu-btn,.theme-btn,.a11y-btn{color:#fff!important;border-color:rgba(255,255,255,.35)!important;background:transparent!important}
+.menu-btn:hover,.theme-btn:hover,.a11y-btn:hover{border-color:#fff!important}
+@media (max-width:1300px){.nav{background:#0A2036!important;border-bottom-color:rgba(255,255,255,.12)!important}}
+html.a11y-size-1 .nav,html.a11y-size-2 .nav{background:#0A2036}
+.hero.band-dark{border-top:0}
 
 /* =========================================================
    ACCESSIBILITY OPTIONS (assets/js/a11y.js), shared with mostafaatalla.github.io
