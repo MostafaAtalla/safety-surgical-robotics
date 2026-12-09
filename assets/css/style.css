@@ -17,8 +17,8 @@
   --max:1140px; --r:10px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0E1318; --wall:#18212B; --card:#1B2530; --ink:#EEF2F6; --muted:#B8C2CD; --line:#2C3844; --line-2:#465462; --tint:#16263A; --cobalt:#7FB2E5; --mandatory:#7FB2E5; color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0F141A; --wall:#131A21; --card:#161E26; --ink:#E8EDF2; --muted:#A3AEBA; --line:#26313C; --line-2:#36434F; --tint:#16263A; --cobalt:#7FB2E5; --mandatory:#7FB2E5; color-scheme:dark}
+  --paper:#0D1B2C; --wall:#15283E; --card:#1A3150; --ink:#EEF3F8; --muted:#B9C7D6; --line:#2A4260; --line-2:#44607F; --tint:#1A3150; --cobalt:#7FB2E5; --mandatory:#7FB2E5; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0D1B2C; --wall:#15283E; --card:#1A3150; --ink:#EEF3F8; --muted:#B9C7D6; --line:#2A4260; --line-2:#44607F; --tint:#1A3150; --cobalt:#7FB2E5; --mandatory:#7FB2E5; color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -392,6 +392,19 @@ h2{font-weight:400;font-size:clamp(2.3rem,4.6vw,3.5rem);line-height:1.05;letter-
 /* light / dark switch in the header */
 .theme-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .theme-btn:hover{border-color:var(--ink)}
+
+
+/* dark theme: blue night grounds that still alternate; the deep bands turn a richer blue so they stand apart */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band-dark,:root:not([data-theme="light"]) .dark{--paper:#123D66;--wall:#17466F;--card:#1B4C78;--line:#2C5C88;--line-2:#4A78A3;background:#123D66}
+:root:not([data-theme="light"]) .dark .way{background:#123D66}:root:not([data-theme="light"]) .foot{background:#071321}:root:not([data-theme="light"]) .readout{background:#123D66}}
+:root[data-theme="dark"] .band-dark,:root[data-theme="dark"] .dark{--paper:#123D66;--wall:#17466F;--card:#1B4C78;--line:#2C5C88;--line-2:#4A78A3;background:#123D66}
+:root[data-theme="dark"] .dark .way{background:#123D66}
+:root[data-theme="dark"] .foot{background:#071321}
+:root[data-theme="dark"] .readout{background:#123D66}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .up-date small{color:#1a1200;background:var(--amber)}:root:not([data-theme="light"]) .tc.host .tc-rel{color:#6FD3A6}}
+:root[data-theme="dark"] .up-date small{color:#1a1200;background:var(--amber)}
+:root[data-theme="dark"] .tc.host .tc-rel{color:#6FD3A6}
 
 /* =========================================================
    ACCESSIBILITY OPTIONS (assets/js/a11y.js), shared with mostafaatalla.github.io
