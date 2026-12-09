@@ -4,7 +4,7 @@
    COLOUR  white and graphite; prussian blue carries structure; carmine only for what the group does not do; safety yellow only under the question.
    TYPE    Literata for headings (a reading serif), Public Sans for text and labels. */
 :root{
-  --paper:#FFFFFF; --wall:#EEF2F6; --card:#FFFFFF; --ink:#121820; --muted:#424C58; --line:#DCE2E8; --line-2:#B4BFCA;
+  --paper:#F4F6F8; --wall:#E4EAF0; --card:#FFFFFF; --ink:#121820; --muted:#424C58; --line:#DCE2E8; --line-2:#B4BFCA;
   --navy:#0B3B66; --navy-2:#0F4C80; --tint:#EEF4FA;
   --safe:#2E7D5B; --mandatory:#0B4F8A; --amber:#F2B01E; --stop:#B3261E;
   --cobalt:#0B4F8A;
@@ -359,6 +359,35 @@ html.a11y-contrast{--wall:var(--paper)}
 /* dark: outline buttons in the header and the upcoming card need the lighter blue to stay visible */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav-cta,:root:not([data-theme="light"]) .upcoming .btn-amber{color:var(--cobalt)!important;border-color:var(--cobalt)}}
 :root[data-theme="dark"] .nav-cta,:root[data-theme="dark"] .upcoming .btn-amber{color:var(--cobalt)!important;border-color:var(--cobalt)}
+
+
+/* ---------- section rhythm: neighbouring sections never share a ground ----------
+   three grounds only: off-white, cool grey, and a deep band that redefines the neutral tokens locally */
+.band-dark{--paper:#0E2A44; --wall:#123352; --card:#143A5C; --ink:#EEF3F8; --muted:#B7C6D6; --line:#25496D; --line-2:#3D6489; --tint:#1A4468; --mandatory:#9CC6F0; --cobalt:#9CC6F0;
+  background:var(--paper);color:var(--ink);color-scheme:dark}
+.band-dark .btn-amber{background:#fff;color:#0E2A44}
+.band-dark .btn-amber:hover{background:var(--amber);color:#111}
+.band-dark .hero-q{color:#9CC6F0}
+.band-dark .dir{box-shadow:none}
+.band-dark .dir a:hover{color:#fff}
+.band-dark .tl-fill{background:var(--amber)}
+.band-dark .tl-now{background:var(--amber);color:#111}
+.band-dark .plate{background:#fff;color:#0E2A44}
+.hero.band-dark + .sec{border-top:0}
+
+/* section heads: the section name leads; a short bar and label sit above it */
+.sign{grid-column:1/-1;display:flex;align-items:center;gap:12px;width:auto;margin:0 0 1.1rem;font-family:var(--f-sign);font-weight:700;font-size:.95rem;color:var(--mandatory)}
+.sign::after{content:none}
+.sign::before{content:"";width:40px;height:3px;border-radius:2px;background:currentColor;flex:none}
+.sign .plate{display:none}
+.dark .sign{color:#9CC6F0}
+h2{font-weight:400;font-size:clamp(2.3rem,4.6vw,3.5rem);line-height:1.05;letter-spacing:-.025em}
+.split-l h2{max-width:14ch}
+
+/* footer joins the deep ground */
+.logowall{background:var(--wall)}
+.foot{background:#08192B;color:rgba(238,243,248,.72);border-top:0}
+.foot .a11y-foot-link{color:rgba(238,243,248,.85)}
 
 /* =========================================================
    ACCESSIBILITY OPTIONS (assets/js/a11y.js), shared with mostafaatalla.github.io
